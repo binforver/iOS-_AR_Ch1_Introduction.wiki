@@ -122,6 +122,21 @@ class CustomButton: UIButton { /* ... */ }
   }
 ```
 
+* `bool`类型命名时，使用`is`作为前缀  
+```
+var isMine: Bool = false
+```
+
+* 必要的时候使用`介词`,`_`和`默认值`  
+```
+extension UIBarButtonItem {
+       public static func setImage(_ image: UIImage?, on target: UIViewController, selector: Selector, isLeft: Bool = false) -> UIBarButtonItem {
+        
+        return UIBarButtonItem.init()
+    }
+}
+```
+
 ## 编码格式
 
 * 尽可能的多使用`let`，少使用`var`  
@@ -157,7 +172,7 @@ class CustomButton: UIButton { /* ... */ }
 
 * 尽量不使用`self.`，除非方法参数名与属性同名。  
 
-* 使用 `// MARk:` -按功能为一个文件中的代码分块, 下面一行保留为空行。示例：  
+* 使用// MARK: -和extension对代码按 功能/协议 分割。示例：  
 ```
   class Pirate {
 
@@ -171,6 +186,51 @@ class CustomButton: UIButton { /* ... */ }
         /* ... */
     }
   }
+
+class <#Class#>: <#Class#> {
+    // life cycle
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        
+        baseSetting()
+        
+        initUI()
+        
+        sendNetworking()
+    }
+    
+    // MARK: - Setter & Getter
+}
+
+//MARK: 通知回调，闭包回调，点击事件
+extension <#Class#> {
+    
+}
+
+
+//MARK: 网络请求
+extension <#Class#> {
+    
+    func sendNetworking() { }
+    
+    func sendNetworking_one() { }
+    
+    func sendNetworking_two() { }
+}
+
+//MARK: UI的处理,通知的接收
+extension <#Class#> {
+    
+    func baseSetting() {
+        self.title = "<#...#>"
+    }
+    
+    func initUI() {
+        
+    }
+}
+
+//MARK: 代理方法
 ```
 
 * 使用扩展来实现协议方法。示例：  
@@ -415,9 +475,68 @@ class CustomButton: UIButton { /* ... */ }
   let view = UIView(frame: CGRect.zero)
 ```
 
+* `as!` 尽量不要使用  
+多用 `as？`和`??`可选给默认值的形式
+
+* 常量的定义  
+如无必要尽量放到类里面。避免污染命名空间。  
+```
+class Animal: NSObject {
+    static let height: CGFloat = 100
+}
+```
+
+* 遍历数组  
+多用 `forin`或`map` `flatMap`等高级函数。  
+```
+        let array = [1, 2, 3, 4, 5, 6]
+        
+        for item in array {
+            print(item)
+        }
+        
+        for (index, item) in array.enumerated() {
+            print(index,item)
+        }
+        
+        array.map {
+            print($0)
+        }
+```
+
+* 行缩进  
+缩进 4个空格代表一个缩进。 建议使用Xcode的缩进`Control + i`
 
 
+## 注释规范
 
+* 需要注释的情况  
+&nbsp; 1. 多含义的字段（status，type等）
+&nbsp; 2. 复杂的业务逻辑
+&nbsp; 3. 公共方法，公共类
+
+* 注释快捷键  
+&nbsp; 1. 单行注释  
+`“command + /”，即“⌘ + /”`
+
+&nbsp; 2. 多行注释  
+`/** ... */`
+
+&nbsp; 3. 注释文档  
+注释添加以后，在调用该函数时，按下“Option + 左键”，即“⌥ + 左键”,就能看到该函数的注释信息。  
+`“command + Option + /”，即“⌘ + ⌥ + /”`
+
+&nbsp; 4. 注意区分 注释 和 带标记属性的注释  
+`//` 和` /**/ `是注释 `///` 和`/** */`带有标记性质
+
+&nbsp; 5. 分组注释  
+`//MARK: -你要写的注释`  
+
+&nbsp; 6. todo注释  
+`//TODO:需要接着 写得东西`  
+
+&nbsp; 7. 警告注释  
+`// FIXME:要解决的BUG`
 
 
 
