@@ -258,7 +258,7 @@ class CustomButton: UIButton { /* ... */ }
 ## 语法规范
 
 * 使用显式类型和空集合。类型在赋值操作符的左边，空实例在赋值操作符的右边。  
-错误示例：  
+> 错误示例：  
 ```
   var x = [String: Int]()
   var y = [Double]()
@@ -266,7 +266,7 @@ class CustomButton: UIButton { /* ... */ }
   var mySet = MyOptionSet()
 ```
 
-&nbsp;    正确示例：  
+> 正确示例：  
 ```
   var x: [String: Int] = [:]
   var y: [Double] = []
