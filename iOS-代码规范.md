@@ -507,6 +507,58 @@ class Animal: NSObject {
 * 行缩进  
 缩进 4个空格代表一个缩进。 建议使用Xcode的缩进`Control + i`
 
+* 当方法最后一个参数是Closure类型，调用时建议使用尾随闭包语法  
+```
+UIView.animateWithDuration(1.0) {
+     self.myView.alpha=0
+}
+```
+
+* 当函数的第一个参数构成整个语句的介词时（如，at, by, for, in, to, with 等），为第一个参数添加介词参数标签  
+```
+func login(with username: String?, password: String?) {
+    //
+}
+```
+
+* 懒加载用来细致地控制对象的生命周期，这对于想实现延迟加载视图的UIViewController特别有用  
+```
+// MARK: - 懒加载
+private lazy var tableView: UITableView = {
+    let tableView = UITableView.init(frame: CGRect.zero, style: .plain)
+    tableView.separatorStyle = .none
+    tableView.rowHeight = UITableViewAutomaticDimension
+    tableView.estimatedRowHeight = 200
+    tableView.dataSource = self
+    tableView.delegate = self
+    tableView.register(UINib(nibName: homeListCell, bundle: nil), forCellReuseIdentifier: homeListCell)
+    return tableView
+}()
+```
+
+* 单例  
+```
+class ControversyManager {
+    static let shared = ControversyManager()
+}
+```
+
+* 代码结尾不要使用分号;  
+推荐  
+`print("Hello World")`
+不推荐
+`print("Hello World");`
+
+* 判断语句不用括号  
+```
+if value == 1 {
+    /* ... */
+}
+
+if value == 1 && string == "test" {
+    /* ... */
+}
+```
 
 ## 注释规范
 
