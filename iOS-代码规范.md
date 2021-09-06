@@ -266,7 +266,7 @@ class CustomButton: UIButton { /* ... */ }
   var mySet = MyOptionSet()
 ```
 
-正确示例：  
+&nbsp;正确示例：  
 ```
   var x: [String: Int] = [:]
   var y: [Double] = []
@@ -306,7 +306,7 @@ class CustomButton: UIButton { /* ... */ }
   }
 ```
 
-多if语句时的缩进，看示例：  
+&nbsp;多if语句时的缩进，看示例：  
 ```
   if myFirstVariable > (mySecondVariable + myThirdVariable)
     && myFourthVariable == .SomeEnumValue {
