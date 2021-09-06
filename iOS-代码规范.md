@@ -511,9 +511,9 @@ class Animal: NSObject {
 ## 注释规范
 
 * 需要注释的情况  
-&nbsp; 1. 多含义的字段（status，type等）
-&nbsp; 2. 复杂的业务逻辑
-&nbsp; 3. 公共方法，公共类
+&nbsp; 1. 多含义的字段（status，type等）  
+&nbsp; 2. 复杂的业务逻辑  
+&nbsp; 3. 公共方法，公共类  
 
 * 注释快捷键  
 &nbsp; 1. 单行注释  
