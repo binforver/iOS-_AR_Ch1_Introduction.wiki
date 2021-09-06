@@ -266,7 +266,7 @@ class CustomButton: UIButton { /* ... */ }
   var mySet = MyOptionSet()
 ```
 
-&nbsp;正确示例：  
+&nbsp;    正确示例：  
 ```
   var x: [String: Int] = [:]
   var y: [Double] = []
