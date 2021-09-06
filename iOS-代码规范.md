@@ -82,5 +82,49 @@
 * 闭包名  
 要求同类名，但要以"closure"结尾，示例：`OrderViewClosure`
 
+* 扩展文件名  
+文件名后加上项目缩写，示例：`UILabel+Extension(we).swift`  
+
+* 扩展方法名  
+采用驼峰命名法，首字母小写，并用小写的项目缩写名+下划线为前缀。如“微信”项目名的小写缩写为“wx”, 前缀即“wx_”，示例：  
+```
+  extension UIView {
+      /// 移除所有子控件
+      func wx_removeAllSubviews() {
+          ...
+      }
+  }
+```
+* 命名应该具有描述性和清晰的  
+```
+// 推荐
+class RoundAnimatingButton: UIButton { /* ... */ }
+// 不推荐
+class CustomButton: UIButton { /* ... */ }
+```
+
+* 不要缩写，简写命名，或用单个字母命名  
+```
+  // 推荐
+  class RoundAnimatingButton: UIButton {
+    let animationDuration: NSTimeInterval
+    func startAnimating() {
+      let firstSubview = subviews.first
+    }
+  }
+
+  // 不推荐
+  class RoundAnimating: UIButton {
+    let aniDur: NSTimeInterval
+    func srtAnmating() {
+      let v = subviews.first
+    }
+  }
+```
+
+## 编码格式
+
+
+
 
 
