@@ -33,7 +33,7 @@
 ```
 
 * 协议名  
-&nbsp;1. 如果是单纯的协议，则采用驼峰命名法，首字母大写，后缀为"protocol"。示例：`SomeProtocol`
+&nbsp;1. 如果是单纯的协议，则采用驼峰命名法，首字母大写，后缀为"protocol"。示例：`SomeProtocol`  
 &nbsp;2. 如果是用来做代理的，则采用驼峰命名法，首字母大写，后缀为"delegate"。示例：`OrderCellDelegate`
 
 * 协议方法名  
