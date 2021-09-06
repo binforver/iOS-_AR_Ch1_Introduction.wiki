@@ -62,3 +62,25 @@
 * 代理变量名
 统一使用"delegate"，并用weak修饰（如果需要除class之外的类型实现，则可不用）。示例：  
 `weak var delegate: OrderCellDelegate?`
+
+* 控制器类名  
+要求同类名，但要以“ViewController”结尾，示例：`OrderViewController`
+
+* 视图类名  
+要求同类名，但要以“View”结尾，示例：`OrderDetailView`
+
+* 模型类名  
+要求同类名，但要以“Modal”结尾，示例：`OrderModal`  
+
+* 控件名  
+需要在名称中指明控件的类型，不要使用lbl或btn等缩写，示例：`nameLabel`, `confirmButton`
+
+* 资源文件名
+&nbsp;1. 图片资源需要在名称中加上功能模块名，防止重复，示例：`img_home_right_arrow`，`img_order_locate`  
+&nbsp;2. 声音资源名称表明用途即可，示例：`qr_sound`  
+
+* 闭包名  
+要求同类名，但要以"closure"结尾，示例：`OrderViewClosure`
+
+
+
