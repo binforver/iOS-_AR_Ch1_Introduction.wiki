@@ -257,15 +257,180 @@ class CustomButton: UIButton { /* ... */ }
 
 ## 语法规范
 
+* 使用显式类型和空集合。类型在赋值操作符的左边，空实例在赋值操作符的右边。  
+错误示例：  
+```
+  var x = [String: Int]()
+  var y = [Double]()
+  var z = Set<String>()
+  var mySet = MyOptionSet()
+```
+
+正确示例：  
+```
+  var x: [String: Int] = [:]
+  var y: [Double] = []
+  var z: Set<String> = []
+  var mySet: MyOptionSet = []
+```
+
+* 可选类型拆包时，使用`if let`或`guard let`判断。  
+
+* 多个可选类型拆包取值时，将多个`if let`或`guard let`判断合并。示例：  
+```
+  if let name = person.name, let age = person.age {
+  }
+```
+
+* 尽量不要使用as!或try!，使用if let as?判断。示例：  
+```
+  if let name = person.name as? String {
+  }
+```
+
+* 非全局常量要定义在类的里面，不要定义在类的外面。示例：  
+```
+  class ViewController: UIViewController {
+
+    let cellID = "GirlCell"
+    ...
+  }
+```
+* 跨多行函数声明缩进时，参数名左对齐（不是冒号对齐）。示例：  
+```
+  func myFunctionWithManyParameters(parameterOne: String,
+                                    parameterTwo: String,
+                                    parameterThree: String) {
+
+      print("\(parameterOne) \(parameterTwo) \(parameterThree)"
+  }
+```
+
+多if语句时的缩进，看示例：  
+```
+  if myFirstVariable > (mySecondVariable + myThirdVariable)
+    && myFourthVariable == .SomeEnumValue {
+      // Xcode会自动缩进
+      print("Hello, World!")
+  }
+```
+
+* 基本上不要通过下标直接访问数组内容，如果可能使用如 `.first` 或 `.last`, 因为这些方法是非强制类型并不会崩溃。(如果需要通过下标访问数组内容，在使用前要做边界检查)  
+
+* 推荐尽可能使用 `for item in items` 而不是 `for i in 0..<items.count` 遍历数组。  
+
+* 不要使用 `+=` 或 `+` 操作符给数组添加新元素，使用性能较好的`.append()` 或`.appendContentsOf()`。  
+
+* 如果需要声明数组基于其他的数组并保持不可变类型， 使用 `let myNewArray = [arr1, arr2].flatten()`，而不是`let myNewArray = arr1 + arr2`。  
+
+* 总体上，我们推荐使用提前返回的策略，而不是`if`语句的嵌套。使用`guard`语句可以改善代码的可读性。示例：  
+```
+  // 推荐
+  func eatDoughnut(atIndex index: Int) {
+      guard index >= 0 && index < doughnuts else {
+        // 如果 index 超出允许范围，提前返回。
+        return
+      }
+      let doughnut = doughnuts[index]
+      eat(doughnut)
+  }
+
+  // 不推荐
+  func eatDoughnuts(atIndex index: Int) {
+      if index >= 0 && index < donuts.count {
+          let doughnut = doughnuts[index]
+          eat(doughnut)
+      }
+  }
+```
+
+* 在解析可选类型时，推荐使用`guard`语句，而不是`if`语句，因为`guard`语句可以减少不必要的嵌套缩进。示例：  
+```
+  // 推荐
+  guard let monkeyIsland = monkeyIsland else {
+      return
+  }
+  bookVacation(onIsland: monkeyIsland)
+  bragAboutVacation(onIsland: monkeyIsland)
+
+  // 不推荐
+  if let monkeyIsland = monkeyIsland {
+      bookVacation(onIsland: monkeyIsland)
+      bragAboutVacation(onIsland: monkeyIsland)
+  }
+
+  // 禁止
+  if monkeyIsland == nil {
+      return
+  }
+  bookVacation(onIsland: monkeyIsland!)
+  bragAboutVacation(onIsland: monkeyIsland!)
+```
+
+* 如果你不确定`if`语句 和`guard`语句哪一个可读性更强，建议使用`guard`。  
+```
+  // if 语句更有可读性
+  if operationFailed {
+    return
+  }
+  // guard 语句这里有更好的可读性
+  guard isSuccessful else {
+    return
+  }
+  // 双重否定不易被理解 - 不要这么做
+  guard !operationFailed else {
+    return
+  }
+```
+
+* 如果需要在2个状态间做出选择，建议使用`if`语句，而不是使用`guard`语句。  
+```
+  // 推荐
+  if isFriendly {
+      print("你好, 远路来的朋友！")
+  } else {
+      print("穷小子, 哪儿来的?")
+  }
+
+  // 不推荐
+  guard isFriendly else {
+      print("穷小子, 哪儿来的?")
+      return
+  }
+  print("你好, 远路来的朋友!")
+```
+
+* 使用类型推断上下文，使用编译器推断上下文来编写简洁的代码。  
+```
+  // 推荐
+  let selector = #selector(viewDidLoad)
+  view.backgroundColor = .red
+  let toView = context.view(forKey: .to)
+  let view = UIView(frame: .zero)
+
+  // 不推荐
+  let selector = #selector(ViewController.viewDidLoad)
+  view.backgroundColor = UIColor.red
+  let toView = context.view(forKey: UITransitionContextViewKey.to)
+  let view = UIView(frame: CGRect.zero)
+```
 
 
 
 
 
-作者：悟饭哪
-链接：https://www.jianshu.com/p/59176fe81377
-来源：简书
-著作权归作者所有。商业转载请联系作者获得授权，非商业转载请注明出处。
+
+
+
+ 
+
+
+
+
+
+
+
+
 
 
 
