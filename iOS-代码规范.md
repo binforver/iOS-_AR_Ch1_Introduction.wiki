@@ -75,7 +75,7 @@
 * 控件名  
 需要在名称中指明控件的类型，不要使用lbl或btn等缩写，示例：`nameLabel`, `confirmButton`
 
-* 资源文件名
+* 资源文件名  
 &nbsp;1. 图片资源需要在名称中加上功能模块名，防止重复，示例：`img_home_right_arrow`，`img_order_locate`  
 &nbsp;2. 声音资源名称表明用途即可，示例：`qr_sound`  
 
