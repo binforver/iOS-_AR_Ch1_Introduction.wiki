@@ -9,7 +9,7 @@
 采用驼峰命名法，首字母大写，示例：`OrderStatus `  
 * 枚举值名  
 采用驼峰命名法，首字母小写。一般情况下一个单词就可以。示例：  
-&emsp;```
+&emsp;```&emsp;
   enum OrderStatus: Int {
       case normal
       case expired
